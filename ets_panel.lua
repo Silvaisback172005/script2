@@ -2,12 +2,18 @@ local CoreGui = game:GetService("CoreGui")
 local RS = game:GetService("ReplicatedStorage")
 local LP = game:GetService("Players").LocalPlayer
 
--- Fecha painéis antigos
+local TARGET_ID = 111702679250189
+print("[ETS] Script iniciado | PlaceId atual: " .. tostring(game.PlaceId))
+
+if game.PlaceId ~= TARGET_ID then
+    warn("[ETS] Jogo errado! PlaceId atual: " .. tostring(game.PlaceId) .. " | Esperado: " .. tostring(TARGET_ID))
+    return
+end
+
 for _, v in ipairs(CoreGui:GetChildren()) do
     if v.Name == "ETS_Stats_Panel" then v:Destroy() end
 end
 
--- Coleta remotes
 local remotes = {}
 for _, v in ipairs(RS:GetDescendants()) do
     if v:IsA("RemoteEvent") or v:IsA("RemoteFunction") then
@@ -114,7 +120,6 @@ for _, e in ipairs(extras) do
     b.MouseButton1Click:Connect(e[2])
 end
 
--- Arrastar painel
 local dragging, dragInput, dragStart, startPos
 drag.InputBegan:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseButton1 then
